@@ -84,6 +84,17 @@ class ConfigService:
         setup_logging(str(full_path), log_backup_count)
 
     def _load_settings(self):
+        self._load_file_backup_settings()
+        self._load_encryption_and_auth_settings()
+        self._load_scheduler_settings()
+        self._load_retention_settings()
+        self._load_storage_settings()
+        self._load_notification_settings()
+        self._load_db_backup_settings()
+
+        self.logger.info("Configuration Service loaded.")
+
+    def _load_file_backup_settings(self):
         self.file_backup_enable = os.getenv('FILE_BACKUP_ENABLE', 'false').lower() == 'true'
         self.source_dirs = os.getenv('SOURCE_DIRECTORY')
 
@@ -93,6 +104,7 @@ class ConfigService:
 
         self.temp_dir = os.getenv('TEMP_DIRECTORY', self.project_dir / 'tmp')
 
+    def _load_encryption_and_auth_settings(self):
         self.encryption_enable = os.getenv('ENCRYPTION_ENABLE', 'false').lower() == 'true'
         self.encryption_passphrase = os.getenv('ENCRYPTION_PASSPHRASE')
 
@@ -101,15 +113,18 @@ class ConfigService:
 
         self.gdrive_folder_id = os.getenv('GDRIVE_FOLDER_ID')
 
+    def _load_scheduler_settings(self):
         self.scheduler_type = os.getenv('SCHEDULE_TYPE', 'cron').lower()
         self.scheduler_time = os.getenv('SCHEDULE_TIME')
         self.scheduler_cron = os.getenv('SCHEDULE_CRON')
 
         self.auto_restart_enable = os.getenv('AUTO_RESTART_ENABLE', 'true').lower() == 'true'
 
+    def _load_retention_settings(self):
         self.retention_enable = os.getenv('RETENTION_ENABLE', 'false').lower() == 'true'
         self.retention_days = int(os.getenv('RETENTION_DAYS', '15'))
 
+    def _load_storage_settings(self):
         self.storage_destinations = os.getenv('STORAGE_DESTINATIONS', 'gdrive')
         self.storage_email_to = os.getenv('STORAGE_EMAIL_TO')
         self.storage_scp_host = os.getenv('STORAGE_SCP_HOST')
@@ -122,6 +137,7 @@ class ConfigService:
         self.storage_onedrive_token = os.getenv('STORAGE_ONEDRIVE_ACCESS_TOKEN')
         self.storage_onedrive_dest_dir = os.getenv('STORAGE_ONEDRIVE_DEST_DIR', 'backups')
 
+    def _load_notification_settings(self):
         self.notify_enable = os.getenv('NOTIFY_ENABLE', 'false').lower() == 'true'
         self.notify_telegram_bot_token = os.getenv('NOTIFY_TELEGRAM_BOT_TOKEN')
         self.notify_telegram_chat_id = os.getenv('NOTIFY_TELEGRAM_CHAT_ID')
@@ -133,12 +149,11 @@ class ConfigService:
         self.notify_smtp_from = os.getenv('NOTIFY_SMTP_FROM')
         self.notify_smtp_to = os.getenv('NOTIFY_SMTP_TO')
 
+    def _load_db_backup_settings(self):
         self.db_backup_enable = os.getenv('DB_BACKUP_ENABLE', 'false').lower() == 'true'
         self.output_dir = os.getenv('DB_BACKUP_OUTPUT', self.project_dir / 'tmp')
         self.db_info_file = os.getenv('DB_CRED_INFO_FILE', self.project_dir / 'cred/db_backup_info.json')
         self.output_sql_dir = self.project_dir / 'sql_backup'
-
-        self.logger.info("Configuration Service loaded.")
 
     def _ensure_directories(self):
         self._check_temp_dir_path()
