@@ -20,6 +20,12 @@ class CompressService:
     def __init__(self):
         self.compression_format = cfg.compression_format
 
+    def refresh_config(self):
+        """Re-reads the setting this singleton cached at construction time —
+        called after the UI settings dialog saves changes to .env, so a
+        process restart isn't needed for it to take effect."""
+        self.compression_format = cfg.compression_format
+
     def compress_item(self, item_path: Path, output_dir: Path) -> Optional[Path]:
         if not item_path.exists():
             logger.error(f"Compression source not found: {item_path}")

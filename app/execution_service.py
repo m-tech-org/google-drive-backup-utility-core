@@ -36,6 +36,14 @@ class ExecutionService:
         self.source_dirs = cfg.source_dirs
         self.temp_dir = cfg.temp_dir
 
+    def refresh_config(self):
+        """Re-reads the settings this singleton cached at construction time —
+        called after the UI settings dialog saves changes to .env, so a
+        process restart isn't needed for them to take effect."""
+        self.gdrive_folder_id = cfg.gdrive_folder_id
+        self.source_dirs = cfg.source_dirs
+        self.temp_dir = cfg.temp_dir
+
     def ensure_service(self):
         if not self.drive_service:
             self.drive_service = gd_service()

@@ -204,6 +204,16 @@ class ConfigService:
     def getenv(self, key, default=None):
         return self.self_os.getenv(key, default)
 
+    def reload(self):
+        """Re-reads .env and refreshes settings in place so changes made
+        through the UI settings dialog apply without restarting the process.
+        Skips logging setup and the interactive auth check — neither is
+        affected by the settings the UI can edit."""
+        self._init_env()
+        self._load_settings()
+        self._check_services()
+        self._ensure_directories()
+
     def _check_file_backup_service(self):
         if not self.file_backup_enable:
             self.logger.warning("File Backup is disabled. Set FILE_BACKUP_ENABLE=true to enable.")
