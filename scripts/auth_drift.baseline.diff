@@ -1,0 +1,62 @@
+--- core/authenticate/authentication_service.py
++++ core/app/helper/authentication_service.py
+@@ -1,11 +1,13 @@
+ #!/usr/bin/env python3
+-# authentication_service.py
++# authorize_one.py
+ 
+ 
+ import os
+ from pathlib import Path
+-from typing import Optional
++from typing import Optional, Union
+ 
++from google.auth.transport.requests import Request
++from google.oauth2.credentials import Credentials
+ from google_auth_oauthlib.flow import InstalledAppFlow
+ from googleapiclient.discovery import build
+ 
+@@ -13,25 +15,26 @@
+ 
+ 
+ class AuthorizationService:
+-    def authenticate(self) -> Optional[Path]:
++    @staticmethod
++    def authenticate() -> Union[Path, None]:
+         print("=" * 60)
+         print("One-Time OAuth Authorization")
+         print("=" * 60)
+         print()
+ 
+-        credentials_file = self._resolve_credentials_file()
++        credentials_file = AuthorizationService._resolve_credentials_file()
+         if credentials_file is None:
+-            return False
++            return None
+ 
+-        token_file = self._resolve_token_file()
++        token_file = AuthorizationService._resolve_token_file()
+ 
+-        self._print_browser_flow_intro()
++        AuthorizationService._print_browser_flow_intro()
+ 
+         try:
+-            creds = self._run_oauth_flow(credentials_file)
+-            self._save_token(token_file, creds)
+-            self._verify_credentials(creds)
+-            self._print_next_steps()
++            creds = AuthorizationService._run_oauth_flow(credentials_file)
++            AuthorizationService._save_token(token_file, creds)
++            AuthorizationService._verify_credentials(creds)
++            AuthorizationService._print_next_steps()
+             return Path(token_file)
+ 
+         except Exception as e:
+@@ -55,6 +58,7 @@
+             print("4. Application type: Desktop app")
+             print("5. Download JSON file")
+             print(f"6. Save as: {credentials_file}")
++            print("7. For more details check docs/HOW_TO_DOWNLOAD_CREDENTIALS.md")
+             return None
+ 
+         return credentials_file
