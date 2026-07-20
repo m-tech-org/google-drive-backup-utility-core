@@ -1,0 +1,12 @@
+# Scheduling
+apscheduler
+
+# Google Drive API
+google-auth
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+
+# Configuration & Utilities
+python-dotenv
+requests
