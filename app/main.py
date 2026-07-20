@@ -4,7 +4,8 @@
 import argparse
 import logging
 import signal
-import sys
+
+from .helper.cli_helpers import exit_with_result, make_sigterm_handler
 
 logger = logging.getLogger(__name__)
 
@@ -20,12 +21,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def handle_sigterm(sig, frame):
-    logger.info(f"Gracefully Stopping Backup Service v{__version__}")
-    raise KeyboardInterrupt
-
-
-signal.signal(signal.SIGTERM, handle_sigterm)
+signal.signal(signal.SIGTERM, make_sigterm_handler(__version__))
 
 
 def main():
@@ -46,11 +42,4 @@ if __name__ == '__main__':
     parse_args()
 
     result = main()
-
-    if isinstance(result, tuple):
-        exit_code, message = result
-        if message:
-            print(message)
-        sys.exit(exit_code)
-    else:
-        sys.exit(result)
+    exit_with_result(result)
