@@ -3,7 +3,7 @@
 A lightweight, scheduled backup service for Linux/macOS: compresses files and
 directories and uploads them to Google Drive (or emails them) on a schedule.
 This is the free, source-available core of [Google Drive Backup
-Utility](https://gum.co/gdrive-backup-utility) — no license key, no account,
+Utility](https://gumroad.com/products/google-drive-backup-utility) — no license key, no account,
 no telemetry.
 
 ## Features
@@ -21,7 +21,7 @@ Database backup, retention/cleanup of old backups, failure notifications
 (Telegram/Discord/Slack/email), archive encryption, the Google-Drive restore
 CLI, extra storage destinations (SCP/Dropbox/OneDrive), and the graphical
 control panel are part of the paid **Pro edition**:
-<https://gum.co/gdrive-backup-utility>.
+<https://gumroad.com/products/google-drive-backup-utility>.
 
 ## Requirements
 
@@ -32,7 +32,7 @@ control panel are part of the paid **Pro edition**:
 ## Install
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/m-tech-org/google-drive-backup-utility-core.git
 cd google-drive-backup-utility-core
 ./install.sh              # creates venv/, installs requirements.txt, copies .env.example -> .env
 ```
