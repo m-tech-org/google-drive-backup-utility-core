@@ -19,7 +19,6 @@ Initial public release of the open-core split.
 - Skip files already uploaded by name; retry failed uploads with backoff on the next run
 - Runs as a plain Python process — foreground, background via `nohup`, or your own
   systemd/launchd/Task Scheduler unit
-- Settings changes apply to the running process without a restart
 - Standalone `authenticate/` subproject for one-time browser OAuth login
 - `CONTRIBUTING.md` and a drift-check gate keeping the standalone OAuth helper in sync
   with the packaged one

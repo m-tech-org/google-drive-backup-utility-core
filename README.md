@@ -10,7 +10,8 @@ no telemetry.
 
 - Scheduled backups (daily time-of-day, or a 7-field cron pattern)
 - Compress `SOURCE_DIRECTORY` items to `.zip` or `.tar.gz`
-- Upload to Google Drive (OAuth) or send by email (one destination at a time)
+- Upload to Google Drive (OAuth) and/or send by email — multiple destinations
+  can run simultaneously, no cap (`STORAGE_DESTINATIONS`)
 - Skips files already uploaded by name; retries failed uploads with a
   3-attempt exponential backoff, then leaves them for the next scheduled run
 - Runs as a plain Python process — foreground, background (`nohup`), or your
@@ -79,6 +80,12 @@ SCHEDULE_TIME=00:01
 
 Or via `make`: `make install`, `make run`, `make start`/`make stop`, `make
 logs`, `make check` (byte-compiles all modules as a quick sanity check).
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for scope, dev setup, and PR
+guidelines. [CHANGELOG.md](./CHANGELOG.md) tracks notable changes to this
+edition.
 
 ## License
 
