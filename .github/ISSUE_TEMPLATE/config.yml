@@ -1,0 +1,7 @@
+blank_issues_enabled: true
+contact_links:
+  - name: License / billing problem
+    url: mailto:mtechltd2021@gmail.com
+    about: >-
+      Never post a license key in a public issue. Email us directly for
+      activation, billing, or account problems on the Pro edition.
