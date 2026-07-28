@@ -141,7 +141,8 @@ class ConfigService:
         self.notify_enable = os.getenv('NOTIFY_ENABLE', 'false').lower() == 'true'
         self.notify_telegram_bot_token = os.getenv('NOTIFY_TELEGRAM_BOT_TOKEN')
         self.notify_telegram_chat_id = os.getenv('NOTIFY_TELEGRAM_CHAT_ID')
-        self.notify_webhook_url = os.getenv('NOTIFY_WEBHOOK_URL')
+        self.notify_discord_webhook_url = os.getenv('NOTIFY_DISCORD_WEBHOOK_URL')
+        self.notify_slack_webhook_url = os.getenv('NOTIFY_SLACK_WEBHOOK_URL')
         self.notify_smtp_host = os.getenv('NOTIFY_SMTP_HOST')
         self.notify_smtp_port = os.getenv('NOTIFY_SMTP_PORT', '587')
         self.notify_smtp_user = os.getenv('NOTIFY_SMTP_USER')
@@ -280,12 +281,13 @@ class ConfigService:
             return
 
         has_channel = (self.notify_telegram_bot_token and self.notify_telegram_chat_id) \
-            or self.notify_webhook_url \
+            or self.notify_discord_webhook_url \
+            or self.notify_slack_webhook_url \
             or (self.notify_smtp_host and self.notify_smtp_to)
         if not has_channel:
             self.logger.warning(
                 "NOTIFY_ENABLE=true but no channel is fully configured "
-                "(Telegram token+chat id, webhook URL, or SMTP host+to address).")
+                "(Telegram token+chat id, Discord/Slack webhook URL, or SMTP host+to address).")
 
 
 cfg = ConfigService()
