@@ -10,10 +10,13 @@ no telemetry.
 
 - Scheduled backups (daily time-of-day, or a 7-field cron pattern)
 - Compress `SOURCE_DIRECTORY` items to `.zip` or `.tar.gz`
-- Upload to Google Drive (OAuth) or send by email
-- Skips files already uploaded by name; retries failed uploads on the next run
+- Upload to Google Drive (OAuth) or send by email (one destination at a time)
+- Skips files already uploaded by name; retries failed uploads with a
+  3-attempt exponential backoff, then leaves them for the next scheduled run
 - Runs as a plain Python process — foreground, background (`nohup`), or your
   own systemd/launchd/Task Scheduler unit
+- Every feature above is independently toggled by a `*_ENABLE` env var
+  (default disabled)
 
 ## What's not in this edition
 
