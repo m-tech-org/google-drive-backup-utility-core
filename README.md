@@ -1,5 +1,7 @@
 # Google Drive Backup Utility (core)
 
+![Google Drive Backup Utility](asset/banner.svg)
+
 A lightweight, scheduled backup service for Linux/macOS: compresses files and
 directories and uploads them to Google Drive (or emails them) on a schedule.
 This is the free, source-available core of [Google Drive Backup

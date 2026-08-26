@@ -6,6 +6,11 @@ Notable changes to the core edition of Google Drive Backup Utility. Format follo
 
 ## [Unreleased]
 
+### Added
+
+- Brand assets under `asset/` (`logo.svg`, `banner.svg`) shared by both editions;
+  the README now shows the banner
+
 ## [1.0.0] - 2026-07-29
 
 Initial public release of the open-core split.

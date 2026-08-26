@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-labelledby="gdbu-banner-title">
+  <title id="gdbu-banner-title">Google Drive Backup Utility — scheduled file and database backups to your own Google Drive</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1120"/>
+      <stop offset="1" stop-color="#15243D"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="183" cy="163" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="330" fill="url(#bg)"/>
+  <rect width="1280" height="330" fill="url(#glow)"/>
+
+  <!-- faint background clouds -->
+  <g fill="#FFFFFF" opacity="0.04">
+    <ellipse cx="1060" cy="70" rx="150" ry="46"/>
+    <ellipse cx="1150" cy="286" rx="130" ry="40"/>
+  </g>
+
+  <!-- logo mark -->
+  <g transform="translate(96,76) scale(0.68)">
+    <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#sky)"/>
+    <g fill="#FFFFFF">
+      <circle cx="140" cy="128" r="40"/>
+      <circle cx="100" cy="144" r="28"/>
+      <circle cx="180" cy="146" r="26"/>
+      <rect x="100" y="136" width="80" height="38" rx="19"/>
+    </g>
+    <g fill="#22C55E">
+      <polygon points="104,138 174,138 139,92"/>
+      <rect x="127" y="134" width="24" height="40" rx="7"/>
+    </g>
+  </g>
+
+  <g transform="translate(0,-37)" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- accent bar -->
+    <rect x="300" y="150" width="5" height="92" rx="2.5" fill="#22C55E"/>
+
+    <text x="328" y="182" font-size="52" font-weight="800" fill="#F8FAFC">Google Drive Backup Utility</text>
+    <text x="330" y="224" font-size="22" font-weight="500" fill="#94A5BC">Scheduled file &amp; database backups to your own Google Drive</text>
+
+    <!-- capability chips (whole product family) -->
+    <g font-size="15" font-weight="600">
+      <rect x="322"  y="254" width="165" height="36" rx="18" fill="#16233B" stroke="#2C3E5C" stroke-width="1.5"/>
+      <text x="404.5" y="277" text-anchor="middle" fill="#C7D2E1">Files &amp; Databases</text>
+
+      <rect x="499"  y="254" width="173" height="36" rx="18" fill="#16233B" stroke="#2C3E5C" stroke-width="1.5"/>
+      <text x="585.5" y="277" text-anchor="middle" fill="#C7D2E1">Compress &amp; Encrypt</text>
+
+      <rect x="684"  y="254" width="188" height="36" rx="18" fill="#16233B" stroke="#2C3E5C" stroke-width="1.5"/>
+      <text x="778"   y="277" text-anchor="middle" fill="#C7D2E1">Schedule &amp; Retention</text>
+
+      <rect x="884"  y="254" width="165" height="36" rx="18" fill="#16233B" stroke="#2C3E5C" stroke-width="1.5"/>
+      <text x="966.5" y="277" text-anchor="middle" fill="#C7D2E1">Multi-destination</text>
+
+      <rect x="1061" y="254" width="158" height="36" rx="18" fill="#16233B" stroke="#2C3E5C" stroke-width="1.5"/>
+      <text x="1140"  y="277" text-anchor="middle" fill="#C7D2E1">Notify &amp; Restore</text>
+    </g>
+  </g>
+</svg>
